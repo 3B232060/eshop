@@ -5,7 +5,13 @@ use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
 
-Route::resource('products', ProductController::class);
+Route::resource('products', ProductController::class)->only([
+    'index',
+    'show',
+    'store',
+    'update',
+    'destroy'
+]);
 /*
 CRUD 7 個路由說明（由 Route::resource 自動產生）
 

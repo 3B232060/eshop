@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartItemController;
 
 Route::resource('products', ProductController::class)->only([
     'index',
@@ -50,6 +51,10 @@ CRUD 7 個路由說明（由 Route::resource 自動產生）
    動詞: DELETE
    控制器: ProductController@destroy
 */
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/cart_items', [CartItemController::class, 'index']);
+});
 
 Route::get('/', function () {
     return view('welcome');

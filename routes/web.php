@@ -5,6 +5,7 @@ use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartItemController;
+use App\Http\Controllers\OrderController;
 
 Route::resource('products', ProductController::class)->only([
     'index',
@@ -54,6 +55,10 @@ CRUD 7 個路由說明（由 Route::resource 自動產生）
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/cart_items', [CartItemController::class, 'index']);
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('orders', OrderController::class)->only(['index']);
 });
 
 Route::get('/', function () {

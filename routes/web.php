@@ -61,6 +61,8 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('orders', OrderController::class)->only(['index']);
 });
 
+Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
+
 Route::get('/', function () {
     return view('welcome');
 })->name('home');

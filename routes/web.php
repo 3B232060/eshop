@@ -6,7 +6,7 @@ use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\OrderController;
-/*
+
 Route::resource('products', ProductController::class)->only([
     'index',
     'show',
@@ -14,7 +14,7 @@ Route::resource('products', ProductController::class)->only([
     'update',
     'destroy'
 ]);
-
+/*
 CRUD 7 個路由說明（由 Route::resource 自動產生）
 
 1. products.index
@@ -51,7 +51,7 @@ CRUD 7 個路由說明（由 Route::resource 自動產生）
    URI: DELETE /products/{product}
    動詞: DELETE
    控制器: ProductController@destroy
-*/
+
 
 // 1. 顯示商品列表
 Route::get('/products', [ProductController::class, 'index'])
@@ -83,6 +83,7 @@ Route::put('/products/{product}', [ProductController::class, 'update'])
 // 7. 刪除商品
 Route::delete('/products/{product}', [ProductController::class, 'destroy'])
     ->name('products.destroy');
+*/
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/cart_items', [CartItemController::class, 'index']);

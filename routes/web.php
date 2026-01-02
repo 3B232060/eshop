@@ -6,7 +6,7 @@ use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\OrderController;
-
+/*
 Route::resource('products', ProductController::class)->only([
     'index',
     'show',
@@ -14,7 +14,7 @@ Route::resource('products', ProductController::class)->only([
     'update',
     'destroy'
 ]);
-/*
+
 CRUD 7 個路由說明（由 Route::resource 自動產生）
 
 1. products.index
@@ -52,6 +52,37 @@ CRUD 7 個路由說明（由 Route::resource 自動產生）
    動詞: DELETE
    控制器: ProductController@destroy
 */
+
+// 1. 顯示商品列表
+Route::get('/products', [ProductController::class, 'index'])
+    ->name('products.index');
+
+// 2. 顯示新增商品表單
+Route::get('/products/create', [ProductController::class, 'create'])
+    ->name('products.create');
+
+// 3. 儲存新增商品
+Route::post('/products', [ProductController::class, 'store'])
+    ->name('products.store');
+
+// 4. 顯示單一商品
+Route::get('/products/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
+
+// 5. 顯示編輯商品表單
+Route::get('/products/{product}/edit', [ProductController::class, 'edit'])
+    ->name('products.edit');
+
+// 6. 更新商品資料
+Route::put('/products/{product}', [ProductController::class, 'update'])
+    ->name('products.update');
+
+// （或 PATCH 也可）
+// Route::patch('/products/{product}', [ProductController::class, 'update']);
+
+// 7. 刪除商品
+Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+    ->name('products.destroy');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/cart_items', [CartItemController::class, 'index']);

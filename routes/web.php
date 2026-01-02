@@ -15,44 +15,6 @@ Route::resource('products', ProductController::class)->only([
     'destroy'
 ]);
 /*
-CRUD 7 個路由說明（由 Route::resource 自動產生）
-
-1. products.index
-   URI: GET /products
-   動詞: GET
-   控制器: ProductController@index
-
-2. products.create
-   URI: GET /products/create
-   動詞: GET
-   控制器: ProductController@create
-
-3. products.store
-   URI: POST /products
-   動詞: POST
-   控制器: ProductController@store
-
-4. products.show
-   URI: GET /products/{product}
-   動詞: GET
-   控制器: ProductController@show
-
-5. products.edit
-   URI: GET /products/{product}/edit
-   動詞: GET
-   控制器: ProductController@edit
-
-6. products.update
-   URI: PUT/PATCH /products/{product}
-   動詞: PUT / PATCH
-   控制器: ProductController@update
-
-7. products.destroy
-   URI: DELETE /products/{product}
-   動詞: DELETE
-   控制器: ProductController@destroy
-
-
 // 1. 顯示商品列表
 Route::get('/products', [ProductController::class, 'index'])
     ->name('products.index');
@@ -84,6 +46,8 @@ Route::put('/products/{product}', [ProductController::class, 'update'])
 Route::delete('/products/{product}', [ProductController::class, 'destroy'])
     ->name('products.destroy');
 */
+
+Route::resource('cart_items', CartItemController::class)->only(['index','store']);
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/cart_items', [CartItemController::class, 'index']);
